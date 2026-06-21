@@ -1,4 +1,7 @@
+import 'package:brototype/main.dart';
+import 'package:brototype/screens/home.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class ScreenLogin extends StatefulWidget {
   const ScreenLogin({Key? key}) : super(key: key);
@@ -28,6 +31,10 @@ class _ScreenLoginState extends State<ScreenLogin> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        title: const Text('Login Screen'),
+        backgroundColor: Colors.green,
+      ),
       body: Padding(
         padding: const EdgeInsets.all(15.0),
         child: Column(
@@ -62,12 +69,15 @@ class _ScreenLoginState extends State<ScreenLogin> {
     );
   }
 
-  void checkLogin(BuildContext ctx)
+  void checkLogin(BuildContext ctx) async
   {
     final _username = _usernameController.text;
     final _password = _passwordController.text;
     if(_username==_password){
       // Goto Home Screen
+      final _sharedPrefs = await SharedPreferences.getInstance();
+      await _sharedPrefs.setBool(SAVE_KEY_NAME, true);
+    Navigator.of(ctx).pushReplacement(MaterialPageRoute(builder: (ctx1) => ScreenHome()));
     }
     else{
       // Show Error
