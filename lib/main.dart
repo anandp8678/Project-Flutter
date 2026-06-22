@@ -56,10 +56,41 @@
 // }
 
 // import 'screens/screen_one.dart';
-import 'screens/splash.dart';
-import 'package:flutter/material.dart';
 
-const SAVE_KEY_NAME = 'UserLoggedIn';
+// Splash Screen -> Login Screen -> Home Screen
+
+// import 'screens/splash.dart';
+// import 'package:flutter/material.dart';
+
+// const SAVE_KEY_NAME = 'UserLoggedIn';
+
+// void main() {
+//   runApp(const myApp());
+// }
+
+// class myApp extends StatelessWidget {
+//   const myApp({Key? key}) : super(key: key);
+
+//   @override
+//   Widget build(BuildContext context) {
+    
+//     return MaterialApp(
+//       theme: ThemeData(
+//         primaryColor: Colors.blue,
+//       ),
+//       home: ScreenSplash(),
+//       // routes: {
+//       //   'screen_1': (ctx) => ScreenOne(),
+//       //   'screen_2': (ctx) => ScreenTwo(),
+//       // }
+//     );
+//   }
+// } 
+
+
+
+import 'package:brototype/screen_home.dart';
+import 'package:flutter/material.dart';
 
 void main() {
   runApp(const myApp());
@@ -75,12 +106,7 @@ class myApp extends StatelessWidget {
       theme: ThemeData(
         primaryColor: Colors.blue,
       ),
-      home: ScreenSplash(),
-      // routes: {
-      //   'screen_1': (ctx) => ScreenOne(),
-      //   'screen_2': (ctx) => ScreenTwo(),
-      // }
+      home: ScreenHome(),
     );
   }
 } 
-
